@@ -4,8 +4,6 @@
    DESIGN DARK + VERDE NEON
 ========================================= */
 
-/* CONFIGURAÇÕES GERAIS */
-
 * {
   margin: 0;
   padding: 0;
@@ -46,20 +44,13 @@ h2 {
   font-size: 2rem;
 }
 
-
 /* =========================================
-   IMAGEM FIXA NO FUNDO DO SITE
+   IMAGEM FIXA NO FUNDO
 ========================================= */
-
-/*
- A foto permanece fixa na tela.
- O conteúdo do portfólio passa por cima.
-*/
 
 body::before {
   content: "";
   position: fixed;
-
   inset: 0;
 
   width: 100%;
@@ -69,14 +60,9 @@ body::before {
     url("WhatsApp Image 2026-04-08 at 09.43.56.jpeg");
 
   background-repeat: no-repeat;
-
-  /* Fotografia posicionada à direita */
   background-position: 100% 55px;
-
-  /* Mantém proporção da fotografia */
   background-size: auto 100vh;
 
-  /* Remove a divisão visual do fundo */
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
@@ -94,22 +80,14 @@ body::before {
   );
 
   opacity: 0.95;
-
   z-index: 0;
-
   pointer-events: none;
 }
-
-
-/* =========================================
-   REMOVE OS FUNDOS ANTIGOS
-========================================= */
 
 .hero-background,
 .hero-overlay {
   display: none !important;
 }
-
 
 /* =========================================
    NAVEGAÇÃO
@@ -119,7 +97,6 @@ nav {
   position: fixed;
   top: 0;
   left: 0;
-
   width: 100%;
 
   display: flex;
@@ -158,14 +135,12 @@ nav a:hover {
   color: #00ffcc;
 }
 
-
 /* =========================================
-   PÁGINA INICIAL - HERO
+   PÁGINA INICIAL
 ========================================= */
 
 .hero {
   position: relative;
-
   min-height: 100vh;
   max-width: none;
 
@@ -174,9 +149,7 @@ nav a:hover {
   justify-content: flex-start;
 
   padding: 100px 40px 40px;
-
   background: transparent;
-
   isolation: auto;
   overflow: visible;
 }
@@ -184,16 +157,13 @@ nav a:hover {
 .hero-content {
   position: relative;
   z-index: 2;
-
   max-width: 600px;
 }
 
 .hero h2 {
   text-align: left;
-
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.2;
-
   color: #fff;
   margin-bottom: 20px;
 }
@@ -208,14 +178,12 @@ nav a:hover {
   line-height: 1.7;
 }
 
-
 /* =========================================
-   BOTÃO VER PROJETOS
+   BOTÕES
 ========================================= */
 
 .btn {
   display: inline-block;
-
   margin-top: 25px;
   padding: 13px 25px;
 
@@ -225,7 +193,6 @@ nav a:hover {
   text-decoration: none;
   border-radius: 7px;
   font-weight: bold;
-
   transition: 0.3s;
 }
 
@@ -233,9 +200,9 @@ nav a:hover {
   background: #00ccaa;
   transform: translateY(-3px);
 
-  box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+  box-shadow:
+    0 0 20px rgba(0, 255, 204, 0.3);
 }
-
 
 /* =========================================
    SEÇÕES DO PORTFÓLIO
@@ -243,13 +210,12 @@ nav a:hover {
 
 #skills,
 #projects,
+#certifications,
 #contact {
   position: relative;
   z-index: 1;
-
   background: transparent;
 }
-
 
 /* =========================================
    GRID RESPONSIVO
@@ -262,10 +228,8 @@ nav a:hover {
     repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 
   gap: 25px;
-
   align-items: start;
 }
-
 
 /* =========================================
    CARTÕES
@@ -273,14 +237,12 @@ nav a:hover {
 
 .card {
   position: relative;
-
   background: rgba(17, 17, 17, 0.90);
 
   padding: 25px;
 
   border-radius: 12px;
   border: 1px solid #303030;
-
   min-width: 0;
 
   transition:
@@ -303,11 +265,9 @@ nav a:hover {
 
 .card h3 {
   color: #00ffcc;
-
   margin-bottom: 20px;
   font-size: 1.25rem;
 }
-
 
 /* =========================================
    HABILIDADES EXPANSÍVEIS
@@ -315,14 +275,10 @@ nav a:hover {
 
 .skill-item {
   background: rgba(25, 25, 25, 0.96);
-
   border: 1px solid #333;
   border-radius: 10px;
-
   margin-top: 12px;
-
   overflow: hidden;
-
   transition: border-color 0.3s;
 }
 
@@ -330,17 +286,12 @@ nav a:hover {
   border-color: #00ffcc;
 }
 
-
-/* BOTÃO DA HABILIDADE */
-
 .skill-toggle {
   width: 100%;
-
   padding: 15px;
 
   background: transparent;
   color: #fff;
-
   border: none;
 
   display: flex;
@@ -348,9 +299,7 @@ nav a:hover {
   align-items: center;
 
   gap: 10px;
-
   cursor: pointer;
-
   text-align: left;
   font-size: 15px;
   font-weight: bold;
@@ -367,33 +316,18 @@ nav a:hover {
 
 .skill-toggle span {
   color: #00ffcc;
-
   font-size: 24px;
-
   flex-shrink: 0;
 }
 
-
-/* =========================================
-   CONTEÚDO FECHADO
-========================================= */
-
 .skill-content {
   display: none;
-
   padding: 0 15px 18px;
-
   border-top: 1px solid #333;
 }
 
-
-/* =========================================
-   CONTEÚDO ABERTO
-========================================= */
-
 .skill-item.active .skill-content {
   display: block;
-
   animation: expandir 0.3s ease;
 }
 
@@ -409,27 +343,17 @@ nav a:hover {
   }
 }
 
-
-/* =========================================
-   DESCRIÇÕES DOS CURSOS
-========================================= */
-
 .skill-content h4 {
   color: #00ffcc;
-
   margin: 15px 0 10px;
-
   font-size: 15px;
 }
 
 .skill-content p {
   color: #ccc;
-
   line-height: 1.6;
   margin-bottom: 12px;
-
   font-size: 14px;
-
   overflow-wrap: anywhere;
 }
 
@@ -437,32 +361,22 @@ nav a:hover {
   color: #fff;
 }
 
-
 /* =========================================
-   CERTIFICADOS
+   CERTIFICADOS DAS HABILIDADES
 ========================================= */
 
 .certificate-area {
   display: flex;
   align-items: center;
-
   gap: 12px;
   flex-wrap: wrap;
-
   margin-top: 18px;
 }
 
-
-/* =========================================
-   MINIATURA DO CERTIFICADO
-========================================= */
-
 .certificate-preview {
   position: relative;
-
   width: 78px;
   height: 100px;
-
   background: #252525;
 
   border: 1px solid #555;
@@ -480,99 +394,67 @@ nav a:hover {
 
 .certificate-preview:hover {
   transform: scale(1.06);
-
   border-color: #00ffcc;
 
   box-shadow:
     0 0 12px rgba(0, 255, 204, 0.3);
 }
 
-
-/* QUANDO NÃO EXISTE MINIATURA */
-
 .preview-fallback {
   color: #00ffcc;
-
   font-size: 18px;
   font-weight: bold;
-
   letter-spacing: 1px;
 }
 
-
-/* IMAGEM DO CERTIFICADO */
-
 .certificate-preview img {
   position: absolute;
-
   inset: 0;
 
   width: 100%;
   height: 100%;
 
   object-fit: contain;
-
   background: #fff;
 }
 
-
-/* =========================================
-   BOTÃO VISUALIZAR PDF
-========================================= */
-
 .certificate-link {
   display: inline-block;
-
   padding: 11px 14px;
 
   background: #00ffcc;
   color: #000;
 
   border-radius: 7px;
-
   text-decoration: none;
-
   font-size: 13px;
   font-weight: bold;
 
   transition: 0.3s;
-
   text-align: center;
 }
 
 .certificate-link:hover {
   background: #00ccaa;
-
   transform: translateY(-2px);
 }
 
-
 /* =========================================
-   PROJETOS
+   PROJETOS E CONTATOS
 ========================================= */
 
 #projects .card p {
   color: #ccc;
-
   line-height: 1.6;
   margin-bottom: 18px;
-
   overflow-wrap: anywhere;
 }
-
-
-/* =========================================
-   LINKS DE PROJETOS E CONTATOS
-========================================= */
 
 #projects .card a,
 #contact .card a {
   display: inline-block;
-
   color: #00ffcc;
-
   text-decoration: none;
-
   overflow-wrap: anywhere;
 }
 
@@ -581,6 +463,217 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* =========================================
+   CERTIFICAÇÕES PROFISSIONAIS
+========================================= */
+
+.certifications-intro {
+  color: #ccc;
+  text-align: center;
+  margin: -24px 0 32px;
+  line-height: 1.6;
+}
+
+.certifications-grid {
+  display: grid;
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.professional-certificate {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+  gap: 28px;
+  align-items: center;
+}
+
+.professional-certificate-image {
+  display: block;
+  border: 1px solid #444;
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+  background: #171717;
+  transition: 0.3s;
+}
+
+.professional-certificate-image:hover {
+  border-color: #00ffcc;
+
+  box-shadow:
+    0 0 18px rgba(0, 255, 204, 0.2);
+}
+
+.professional-certificate-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.professional-certificate-info {
+  min-width: 0;
+}
+
+.professional-certificate-info h3 {
+  margin: 8px 0 10px;
+  line-height: 1.35;
+  font-size: 1.45rem;
+}
+
+.certification-type {
+  color: #00ffcc;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.certification-issuer,
+.certification-description {
+  color: #ddd;
+  line-height: 1.6;
+}
+
+.certification-meta,
+.certification-note {
+  color: #b6b6b6;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.certification-meta {
+  margin: 8px 0 16px;
+}
+
+/* COMPETÊNCIAS */
+
+.certification-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.certification-tags li {
+  color: #00ffcc;
+
+  background:
+    rgba(0, 255, 204, 0.08);
+
+  border:
+    1px solid rgba(0, 255, 204, 0.3);
+
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+/* BOTÕES DA CERTIFICAÇÃO */
+
+.certification-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.certificate-verify {
+  display: inline-block;
+  padding: 10px 13px;
+
+  border: 1px solid #555;
+  border-radius: 7px;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.certificate-verify:hover {
+  border-color: #00ffcc;
+}
+
+.certification-note {
+  margin-top: 12px;
+}
+
+/* =========================================
+   VISUALIZAÇÃO AMPLIADA DO CERTIFICADO
+========================================= */
+
+.certificate-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(94vw, 1100px);
+  max-height: 92vh;
+  overflow: auto;
+
+  padding: 18px;
+
+  background: #111;
+  color: #fff;
+
+  border: 1px solid #00ffcc;
+  border-radius: 12px;
+}
+
+.certificate-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.certificate-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.certificate-dialog-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+.certificate-dialog-close {
+  background: transparent;
+  border: 1px solid #555;
+  color: #00ffcc;
+
+  border-radius: 6px;
+
+  width: 40px;
+  height: 40px;
+
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.certificate-dialog-close:hover {
+  border-color: #00ffcc;
+}
+
+.certificate-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 76vh;
+}
+
+#certifications a:focus-visible,
+.certificate-dialog button:focus-visible {
+  outline: 2px solid #00ffcc;
+  outline-offset: 3px;
+}
 
 /* =========================================
    WHATSAPP FLUTUANTE
@@ -588,7 +681,6 @@ nav a:hover {
 
 .whatsapp {
   position: fixed;
-
   right: 20px;
   bottom: 20px;
 
@@ -603,7 +695,6 @@ nav a:hover {
   color: #000;
 
   border-radius: 50%;
-
   font-weight: bold;
   text-decoration: none;
 
@@ -622,7 +713,6 @@ nav a:hover {
     0 0 25px rgba(0, 255, 204, 0.5);
 }
 
-
 /* =========================================
    RODAPÉ
 ========================================= */
@@ -632,17 +722,14 @@ footer {
   z-index: 1;
 
   text-align: center;
-
   padding: 30px;
 
   border-top: 1px solid #222;
-
   color: #777;
 }
 
-
 /* =========================================
-   AJUSTES PARA TABLETS
+   TABLETS
 ========================================= */
 
 @media (max-width: 900px) {
@@ -663,22 +750,35 @@ footer {
   .card {
     background: rgba(17, 17, 17, 0.93);
   }
+
 }
 
+/* =========================================
+   CERTIFICAÇÕES RESPONSIVAS
+========================================= */
+
+@media (max-width: 760px) {
+
+  .professional-certificate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .professional-certificate-info h3 {
+    font-size: 1.25rem;
+  }
+
+}
 
 /* =========================================
-   AJUSTES PARA CELULARES
+   CELULARES
 ========================================= */
 
 @media (max-width: 600px) {
 
-  /* MENU */
-
   nav {
     flex-direction: column;
-
     gap: 12px;
-
     padding: 15px;
   }
 
@@ -688,35 +788,24 @@ footer {
 
   .nav-links {
     justify-content: center;
-
-    gap: 14px;
-
+    column-gap: 12px;
+    row-gap: 9px;
     font-size: 13px;
   }
 
-
-  /* FOTO CENTRALIZADA */
-
   body::before {
     background-position: center center;
-
     background-size: auto 100vh;
-
     opacity: 0.35;
 
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-
-  /* PÁGINA INICIAL */
-
   .hero {
     padding: 150px 20px 50px;
-
     justify-content: center;
     text-align: center;
-
     min-height: 100vh;
   }
 
@@ -733,49 +822,37 @@ footer {
     font-size: 1rem;
   }
 
-
-  /* SEÇÕES */
-
   section {
     padding: 75px 15px;
-
-    scroll-margin-top: 120px;
+    scroll-margin-top: 145px;
   }
 
   h2 {
     font-size: 1.7rem;
   }
 
-
-  /* CARTÕES */
-
   .card {
     padding: 20px;
-
     background: rgba(17, 17, 17, 0.94);
   }
-
-
-  /* MINIATURA DO CERTIFICADO */
 
   .certificate-preview {
     width: 70px;
     height: 90px;
   }
 
-
-  /* BOTÃO WHATSAPP */
+  .certificate-dialog {
+    padding: 10px;
+  }
 
   .whatsapp {
     right: 15px;
     bottom: 15px;
-
     width: 48px;
     height: 48px;
   }
 
 }
-
 
 /* =========================================
    ACESSIBILIDADE
@@ -794,7 +871,11 @@ footer {
   .card,
   .btn,
   .whatsapp,
-  .certificate-preview {
+  .certificate-preview,
+  .professional-certificate-image,
+  .certificate-link,
+  .certificate-verify {
     transition: none;
   }
+
 }

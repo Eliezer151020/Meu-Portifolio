@@ -3,22 +3,19 @@
 // HABILIDADES EXPANSÍVEIS
 // =====================================
 
-document.querySelectorAll(".skill-item").forEach(item => {
+document.querySelectorAll(".skill-item").forEach((item, index) => {
 
   const button = item.querySelector(".skill-toggle");
   const content = item.querySelector(".skill-content");
   const symbol = button.querySelector("span");
 
-  // Identificador do conteúdo expansível
-  const contentId = "skill-" +
-    Array.from(document.querySelectorAll(".skill-item"))
-      .indexOf(item);
+  const contentId = "skill-" + index;
 
   content.id = contentId;
+
   button.setAttribute("aria-controls", contentId);
   button.setAttribute("aria-expanded", "false");
 
-  // Abre e fecha ao clicar
   button.addEventListener("click", () => {
 
     const isOpen = item.classList.toggle("active");
@@ -39,9 +36,6 @@ document.querySelectorAll(".skill-item").forEach(item => {
 // MINIATURAS DOS CERTIFICADOS
 // =====================================
 
-// Se a miniatura não existir, mostra
-// o símbolo PDF no lugar da imagem.
-
 document.querySelectorAll(
   ".certificate-preview img"
 ).forEach(img => {
@@ -58,10 +52,83 @@ document.querySelectorAll(
 
 
 // =====================================
+// VISUALIZAÇÃO AMPLIADA DO CERTIFICADO
+// =====================================
+
+const certificateDialog =
+  document.getElementById("certificate-dialog");
+
+const certificateDialogImage =
+  document.getElementById("certificate-dialog-image");
+
+if (
+  certificateDialog &&
+  certificateDialogImage &&
+  typeof certificateDialog.showModal === "function"
+) {
+
+  document.querySelectorAll(
+    "[data-certificate-view]"
+  ).forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      certificateDialogImage.src = link.href;
+
+      certificateDialogImage.alt =
+        link.closest("article")?.querySelector("img")?.alt
+        || "Certificado ampliado";
+
+      certificateDialog.showModal();
+
+    });
+
+  });
+
+  // Fecha o certificado ao clicar fora da janela
+
+  certificateDialog.addEventListener("click", event => {
+
+    if (event.target === certificateDialog) {
+
+      const bounds =
+        certificateDialog.getBoundingClientRect();
+
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      ) {
+
+        certificateDialog.close();
+
+      }
+
+    }
+
+  });
+
+}
+
+
+// =====================================
 // CARREGAMENTO DE PROJETOS DO GITHUB
 // =====================================
 
-const reposContainer = document.getElementById("repos");
+const reposContainer =
+  document.getElementById("repos");
 
 async function carregarProjetos() {
 
@@ -88,24 +155,32 @@ async function carregarProjetos() {
       .slice(0, 6);
 
     if (projetos.length === 0) {
+
       reposContainer.textContent =
         "Nenhum projeto público encontrado.";
+
       return;
+
     }
 
     projetos.forEach(repo => {
 
       const card = document.createElement("div");
+
       card.className = "card show";
 
       const titulo = document.createElement("h3");
+
       titulo.textContent = repo.name;
 
       const descricao = document.createElement("p");
+
       descricao.textContent =
-        repo.description || "Projeto desenvolvido no GitHub.";
+        repo.description ||
+        "Projeto desenvolvido no GitHub.";
 
       const link = document.createElement("a");
+
       link.href = repo.html_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -126,12 +201,13 @@ async function carregarProjetos() {
     reposContainer.replaceChildren();
 
     const aviso = document.createElement("p");
+
     aviso.textContent =
       "Não foi possível carregar os projetos agora.";
 
     const link = document.createElement("a");
-    link.href =
-      "https://github.com/Eliezer151020";
+
+    link.href = "https://github.com/Eliezer151020";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "Visitar meu GitHub";
@@ -140,6 +216,9 @@ async function carregarProjetos() {
     reposContainer.appendChild(link);
 
   }
+
 }
 
-carregarProjetos();
+if (reposContainer) {
+  carregarProjetos();
+}
